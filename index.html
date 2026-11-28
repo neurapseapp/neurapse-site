@@ -153,6 +153,67 @@ section .intro{font-size:20px;max-width:780px}
 @media (min-width:2800px){body{zoom:1.4}}
 @media (prefers-reduced-motion:reduce){.revela{opacity:1;transform:none;transition:none}.mini-halo,.halo,.simbolo-grande{animation:none}}
 
+.plano{position:relative}
+.plano .etiqueta{position:absolute;top:-13px;left:28px;margin:0}
+.lojas{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.lojas a{display:inline-flex;height:52px}
+.lojas img{height:100%;width:auto}
+.serena{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.serena ul{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-direction:column;gap:18px}
+.serena li{display:flex;gap:14px;align-items:flex-start}
+.serena li b{display:block;font:600 18px Manrope,sans-serif;margin-bottom:4px}
+.serena li span{color:rgba(246,244,248,.78);line-height:1.55;font-size:15.5px}
+.serena li:before{content:"";flex:none;width:10px;height:10px;margin-top:8px;border-radius:50%;background:var(--bruma);box-shadow:0 0 14px var(--bruma)}
+.chat .tela3d{background:linear-gradient(180deg,#3A306F 0%,#2A2160 55%,#161133 100%);gap:10px}
+.chat .quem{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.chat .quem i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#F6F4F8,#BEA9D6 45%,#5B5BA4);box-shadow:0 0 18px rgba(190,169,214,.6);animation:respira 11s ease-in-out infinite}
+.chat .quem b{font:600 15px Manrope,sans-serif}.chat .quem small{display:block;font-size:11px;color:rgba(246,244,248,.6)}
+.chat .bolha{max-width:86%;padding:10px 12px;border-radius:16px;font-size:12.5px;line-height:1.45}
+.chat .eu{align-self:flex-end;background:#5B5BA4;border-bottom-right-radius:5px}
+.chat .ela{align-self:flex-start;background:rgba(246,244,248,.1);border:1px solid rgba(190,169,214,.25);border-bottom-left-radius:5px}
+.chat .sug{align-self:flex-start;display:flex;gap:8px;align-items:center;padding:9px 12px;border-radius:13px;background:#F6F4F8;color:#161133;font:600 12px Manrope,sans-serif}
+.chat .aviso-ia{margin-top:auto;text-align:center;font-size:10.5px;color:rgba(246,244,248,.5)}
+.fim{position:relative;overflow:hidden;text-align:center;padding:72px 28px;border-radius:36px;background:radial-gradient(ellipse at 50% 0%,rgba(190,169,214,.3),rgba(91,91,164,.18) 45%,rgba(22,17,51,.4) 80%);border:1px solid rgba(190,169,214,.25)}
+.fim h2{margin:0 auto;max-width:760px}
+.fim p{margin:18px auto 0;max-width:560px;font-size:18px;line-height:1.6;color:rgba(246,244,248,.8)}
+.fim .lojas{justify-content:center;margin-top:30px}
+.fim .simbolo{width:64px;margin:0 auto 22px;animation:gira 40s linear infinite}
+@media (max-width:820px){.serena{grid-template-columns:1fr;gap:36px}.fim{padding:48px 20px}.lojas a{height:46px}}
+
+.tour{display:grid;grid-template-columns:1fr auto;gap:64px;align-items:center;margin-top:40px}
+.tour>*,.serena>*{min-width:0}
+.tour-cel{max-width:100%}
+.tour-lista{display:flex;flex-direction:column;gap:8px}
+.tour-lista button{all:unset;cursor:pointer;display:block;padding:18px 22px;border-radius:20px;border:1px solid transparent;transition:background .4s,border-color .4s}
+.tour-lista button b{display:block;font:600 19px Manrope,sans-serif;color:rgba(246,244,248,.6);transition:color .4s}
+.tour-lista button span{display:block;max-height:0;overflow:hidden;opacity:0;margin-top:0;color:rgba(246,244,248,.8);line-height:1.55;font-size:15.5px;transition:max-height .5s,opacity .5s,margin .5s}
+.tour-lista button[aria-selected="true"]{background:rgba(58,48,111,.55);border-color:rgba(190,169,214,.3)}
+.tour-lista button[aria-selected="true"] b{color:var(--neblina)}
+.tour-lista button[aria-selected="true"] span{max-height:120px;opacity:1;margin-top:8px}
+.tour-lista button:focus-visible{outline:2px solid var(--bruma);outline-offset:2px}
+.tour-lista .barra{display:block;height:3px;border-radius:3px;background:rgba(190,169,214,.18);margin-top:14px;overflow:hidden;opacity:0}
+.tour-lista button[aria-selected="true"] .barra{opacity:1}
+.tour-lista .barra i{display:block;height:100%;width:0;background:var(--bruma)}
+.tour-lista button[aria-selected="true"].andando .barra i{animation:enche 5.5s linear forwards}
+@keyframes enche{to{width:100%}}
+.tour-cel .corpo{position:relative;width:min(320px,78vw);aspect-ratio:390/844;border-radius:48px;padding:10px;background:#0E0B24;box-shadow:0 0 0 1.5px rgba(190,169,214,.35),0 40px 90px rgba(0,0,0,.55),0 0 90px rgba(190,169,214,.2)}
+.tour-cel .tela{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#3A306F}
+.tour-cel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.03);transition:opacity .7s ease,transform .9s ease}
+.tour-cel img.ativa{opacity:1;transform:none}
+.tour-nota{margin-top:14px;text-align:center;font-size:12.5px;color:rgba(246,244,248,.5)}
+@media (max-width:820px){
+.tour{grid-template-columns:1fr;gap:28px}
+.tour-lista{flex-direction:row;overflow-x:auto;gap:8px;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+.tour-lista::-webkit-scrollbar{display:none}
+.tour-lista button{flex:none;padding:10px 16px;border-radius:999px;border-color:rgba(190,169,214,.25)}
+.tour-lista button b{font-size:15px}
+.tour-lista button span,.tour-lista .barra{display:none}
+.tour-desc{display:block!important;min-height:76px;font-size:16px;line-height:1.55;color:rgba(246,244,248,.82)}
+.tour-cel{justify-self:center}
+}
+.tour-desc{display:none}
+@media (prefers-reduced-motion:reduce){.tour-cel img{transition:none}.tour-lista .barra i{animation:none!important}}
+
 
 :root{--pessego:#F5B8A0;--ouro:#F7C98B;--rosa:#ED93B1;--lilas:#B095DA}
 .card,.post,.plano{position:relative;overflow:hidden;background:rgba(30,22,72,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -208,13 +269,13 @@ main,footer{position:relative;z-index:2}
 <div>
 <h1>Sua mente mais leve, um dia de cada vez.</h1>
 <p class="sub">Para quando a cabeça não desliga, a rotina não te dá pausa, o dia fica difícil ou você adia o que precisa fazer. Respirações, meditações e a Serena, uma IA que te acompanha pra você viver com mais calma, foco e leveza.</p>
-<div class="acoes"><a class="btn" href="#planos">Ver planos</a></div>
+<div class="lojas"><a href="#" aria-label="Baixar na App Store"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Baixar na App Store"></a><a href="#" aria-label="Disponível no Google Play"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/pt-br_badge_web_generic.png" alt="Disponível no Google Play" style="height:150%;margin:-8.5% -3%"></a></div>
 </div>
 <div class="cel3d" aria-label="O app do Neurapse mudando de cor ao longo do dia">
 <div class="corpo" id="corpo3d"><div class="tela3d" id="tela3d">
 <div class="s" id="sauda3d">Bom dia, Ana</div><div class="t">Como você está agora?</div>
 <div class="ch" id="ch3d"><span>Ansioso</span><span>Para baixo</span><span>Disperso</span><span>Travado</span><span>Cansado</span><span>Bem</span></div>
-<div class="cd">Seu caminho · 3 passos hoje</div><div class="cd">Conversar com a Serena</div><div class="cd">Respiração 4-7-8 · 2 min</div>
+<div class="cd">Seu caminho: 3 passos hoje</div><div class="cd">Conversar com a Serena</div><div class="cd">Respiração 4-7-8, 2 min</div>
 <div class="bt" id="bt3d">Começar</div>
 </div><div class="brilho"></div></div>
 <div class="pontos" id="pontos3d"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -233,6 +294,15 @@ main,footer{position:relative;z-index:2}
 </div>
 </section>
 
+<section id="por-dentro">
+<h2>Veja o Neurapse por dentro.</h2>
+<p class="intro">Do primeiro toque do dia até a sua evolução ao longo das semanas.</p>
+<div class="tour">
+<div><div class="tour-lista" role="tablist" aria-label="Funções do app"><button type="button" role="tab" aria-selected="true" aria-controls="tela-inicio"><b>Você diz como está</b><span>Um toque conta como você está agora, e o app mostra o próximo passo do seu dia.</span><span class="barra"><i></i></span></button><button type="button" role="tab" aria-selected="false" aria-controls="tela-caminho"><b>Um caminho feito para você</b><span>A Serena monta uma fase de duas semanas, com passos pequenos e as práticas certas para o que você quer mudar.</span><span class="barra"><i></i></span></button><button type="button" role="tab" aria-selected="false" aria-controls="tela-conversa"><b>Conversa a qualquer hora</b><span>Você escreve do seu jeito. A Serena acolhe e sugere a prática que mais ajuda naquele momento.</span><span class="barra"><i></i></span></button><button type="button" role="tab" aria-selected="false" aria-controls="tela-pratica"><b>Práticas guiadas por voz</b><span>Respirações e meditações de 1 a 25 minutos, com uma voz que conduz do começo ao fim.</span><span class="barra"><i></i></span></button><button type="button" role="tab" aria-selected="false" aria-controls="tela-progresso"><b>Sua evolução na tela</b><span>Dias seguidos, minutos praticados e como o seu humor muda antes e depois de cada prática.</span><span class="barra"><i></i></span></button><button type="button" role="tab" aria-selected="false" aria-controls="tela-selos"><b>Conquistas a cada marco</b><span>Selos para cada etapa. Se você ficar uns dias sem praticar, nada se perde.</span><span class="barra"><i></i></span></button></div><p class="tour-desc" aria-live="polite">Um toque conta como você está agora, e o app mostra o próximo passo do seu dia.</p></div>
+<div class="tour-cel"><div class="corpo"><div class="tela"><img id="tela-inicio" class="ativa" src="/img/inicio.jpg" alt="Tela do app: Você diz como está" loading="lazy"><img id="tela-caminho" class="" src="/img/caminho.jpg" alt="Tela do app: Um caminho feito para você" loading="lazy"><img id="tela-conversa" class="" src="/img/conversa.jpg" alt="Tela do app: Conversa a qualquer hora" loading="lazy"><img id="tela-pratica" class="" src="/img/pratica.jpg" alt="Tela do app: Práticas guiadas por voz" loading="lazy"><img id="tela-progresso" class="" src="/img/progresso.jpg" alt="Tela do app: Sua evolução na tela" loading="lazy"><img id="tela-selos" class="" src="/img/selos.jpg" alt="Tela do app: Conquistas a cada marco" loading="lazy"></div></div><p class="tour-nota">Telas reais do app, com dados de exemplo.</p></div>
+</div>
+</section>
+
 <section>
 
 <h2>Você se reconhece em algum desses momentos?</h2>
@@ -247,12 +317,17 @@ main,footer{position:relative;z-index:2}
 
 <section id="ia">
 
+<div class="serena">
+<div>
 <h2>Conheça a Serena, a IA do Neurapse.</h2>
 <p class="intro">Ela te acompanha no dia a dia, te ajuda nas práticas e está lá quando você precisa conversar.</p>
-<div class="grade">
-<div class="card revela"><h3>Te acompanha</h3><p>Ela conhece o seu momento e acompanha você ao longo dos dias.</p></div>
-<div class="card revela"><h3>Te direciona nas práticas</h3><p>Você conta como está e ela mostra a prática que mais ajuda agora.</p></div>
-<div class="card revela"><h3>Conversa quando você precisa</h3><p>A qualquer hora, é só escrever do seu jeito.</p></div>
+<ul>
+<li class="revela"><div><b>Te acompanha</b><span>Ela conhece o seu momento e acompanha você ao longo dos dias.</span></div></li>
+<li class="revela"><div><b>Te direciona nas práticas</b><span>Você conta como está e ela mostra a prática que mais ajuda agora.</span></div></li>
+<li class="revela"><div><b>Conversa quando você precisa</b><span>A qualquer hora, é só escrever do seu jeito.</span></div></li>
+</ul>
+</div>
+<div class="tour-cel revela" style="justify-self:center"><div class="corpo"><div class="tela"><img class="ativa" src="/img/conversa.jpg" alt="Conversa com a Serena no app" loading="lazy"></div></div></div>
 </div>
 </section>
 
@@ -273,7 +348,7 @@ main,footer{position:relative;z-index:2}
 <div class="grade" style="margin-top:36px">
 <div class="card revela"><h3>Cabe no seu dia</h3><p>Práticas de 1 a 25 minutos, pra uma pausa rápida no meio da correria ou um tempo só seu.</p></div>
 <div class="card revela"><h3>Sem feed infinito</h3><p>Você entra, pratica e segue o seu dia, sem rolagem sem fim.</p></div>
-<div class="card revela"><h3>No máximo um lembrete por dia</h3><p>Um convite gentil no horário que você escolher, e nunca uma cobrança.</p></div>
+<div class="card revela"><h3>No máximo um lembrete por dia</h3><p>Um convite gentil, no horário que você escolher.</p></div>
 </div>
 </section>
 
@@ -294,6 +369,15 @@ main,footer{position:relative;z-index:2}
 <div class="faq" style="margin-top:32px"><details class="revela"><summary>O Neurapse substitui terapia ou tratamento?</summary><p>Não. O Neurapse é um apoio para o dia a dia, com práticas guiadas e a Serena, uma IA que acolhe. Ele não faz diagnóstico, não indica remédio e não substitui psicólogo, psiquiatra ou médico. Ele pode ser usado junto com o tratamento.</p></details><details class="revela"><summary>Com quem eu converso no chat?</summary><p>Com a Serena, a inteligência artificial do Neurapse. Ela deixa claro que é uma IA desde a primeira mensagem. Ela ouve, acolhe, sugere a prática certa para o seu momento e monta o seu caminho. Se perceber sinais de risco e você confirmar, ela orienta a ligar para o CVV (188) ou o SAMU (192).</p></details><details class="revela"><summary>Quanto custa?</summary><p>São três planos: 30 dias por R$ 29,90, 6 meses por R$ 129,90 e 12 meses por R$ 179,90. O plano de 12 meses começa com 7 dias grátis. O pagamento é feito pela App Store ou pelo Google Play.</p></details><details class="revela"><summary>Como funciona o teste grátis e como eu cancelo?</summary><p>No plano de 12 meses, você ativa os 7 dias grátis pela loja do seu celular. No quinto dia o app avisa que o teste está acabando. Se não quiser continuar, cancele até 24 horas antes do fim, no Perfil do app ou nas assinaturas da sua conta Apple ou Google, e nada é cobrado.</p></details><details class="revela"><summary>Meus dados ficam seguros?</summary><p>Seus dados ficam guardados no Brasil, com criptografia, e cada pessoa só acessa o que é seu. A gente não vende dados e não usa rastreamento de anúncios. Informações sensíveis, como tratamento e medicação, só entram com o seu consentimento, e você apaga a conta inteira quando quiser, direto no app.</p></details><details class="revela"><summary>Funciona sem internet?</summary><p>Sim, no plano de 12 meses você baixa as práticas e ouve sem internet, inclusive com a tela bloqueada.</p></details></div>
 </section>
 
+<section>
+<div class="fim revela">
+<div class="simbolo"><svg viewBox="0 0 1500 1500" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#BEA9D6"/><stop offset="1" stop-color="#F6F4F8"/></linearGradient></defs><path fill="url(#g)" d="M1412.03,982.86c-20.33,54.61-85.06,228.44-262.74,303.85-165.6,70.28-389.41,37.15-514.48-111.91-132.59-158.02-94.04-393.38-68.5-398.59,17.6-3.59,22.65,102.96,109.81,180.92,93.78,83.89,262.59,115.48,364.9,52.67,179.58-110.24,155.69-522.74-29.17-726.16-114.89-126.43-270.11-148.2-263.02-172.21,8.54-28.91,245.38-36.75,429.04,90.07,232.99,160.88,335.97,507.82,234.16,781.34ZM322.27,1302.59c182.84,124.35,418.33,114.01,426.55,85.15,6.8-23.87-146.56-43.89-260.53-167.29-185.84-201.21-209.51-615.46-29.17-726.16,102.32-62.81,271.12-31.21,364.9,52.68,87.15,77.96,92.21,184.51,109.81,180.92,25.54-5.21,64.09-240.56-68.5-398.58-125.07-149.06-348.88-182.19-514.48-111.91-177.68,75.41-242.41,249.25-262.74,303.85-101.74,273.31.02,622.11,234.16,781.34Z"/></svg></div>
+<h2>Sua mente mais leve, um dia de cada vez.</h2>
+<p>Respirações, meditações e a Serena ao seu lado, no seu ritmo.</p>
+<div class="lojas"><a href="#" aria-label="Baixar na App Store"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Baixar na App Store"></a><a href="#" aria-label="Disponível no Google Play"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/pt-br_badge_web_generic.png" alt="Disponível no Google Play" style="height:150%;margin:-8.5% -3%"></a></div>
+</div>
+</section>
+
 <section style="padding-top:0">
 <div class="crise"><p><strong>Precisa de ajuda agora?</strong> Se você está em sofrimento intenso ou pensando em se machucar, ligue 188 (CVV, grátis, 24 horas) ou 192 (SAMU). Você não está sozinho.</p><a class="btn vazado" href="tel:188">Ligar para o 188</a></div>
 </section>
@@ -308,7 +392,12 @@ bts.forEach((b,i)=>b.addEventListener('click',()=>{bts.forEach(x=>x.setAttribute
   sug.style.opacity=0;setTimeout(()=>{sug.querySelector('strong').textContent=HUM[i][1];sug.querySelector('p').textContent=HUM[i][2];sug.style.opacity=1},250)}));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visivel');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.revela').forEach(el=>io.observe(el));
-</script><canvas id="aurora" aria-hidden="true"></canvas><canvas id="estrelas" aria-hidden="true"></canvas>
+</script><script>(function(){var bs=[].slice.call(document.querySelectorAll('.tour-lista button')),ims=[].slice.call(document.querySelectorAll('.tour .tour-cel img')),d=document.querySelector('.tour-desc');if(!bs.length)return;
+var i=0,t=null,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function vai(n,manual){i=n;bs.forEach(function(b,k){b.setAttribute('aria-selected',k===n?'true':'false');b.classList.remove('andando')});ims.forEach(function(m,k){m.classList.toggle('ativa',k===n)});if(d)d.textContent=bs[n].querySelector('span').textContent;
+if(manual){auto=false;clearTimeout(t);return}if(auto){void bs[n].offsetWidth;bs[n].classList.add('andando');clearTimeout(t);t=setTimeout(function(){vai((i+1)%bs.length)},5500)}}
+bs.forEach(function(b,k){b.addEventListener('click',function(){vai(k,true)})});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){vai(i);io.disconnect()}})},{threshold:.3});io.observe(document.querySelector('.tour'));vai(0,false);clearTimeout(t);})();</script><canvas id="aurora" aria-hidden="true"></canvas><canvas id="estrelas" aria-hidden="true"></canvas>
 <script>
 (function(){
 var calmo=false;
