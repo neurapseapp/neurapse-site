@@ -386,7 +386,7 @@ function forca(){var n=performance.now(),dt=(n-tE)/1000;tE=n;energia*=Math.pow(.
    Tenta tocar ao abrir; se o navegador bloquear, começa no primeiro toque, clique ou tecla. */
 (function(){
   var desligado=false;try{desligado=localStorage.getItem('neurapse-som')==='off'}catch(e){}
-  var audio=new Audio('/sons/fundo.mp3');audio.loop=true;audio.preload='auto';audio.volume=0;
+  var audio=new Audio('/sons/fundo.mp3');audio.loop=true;audio.preload='auto';audio.volume=.32;
   window.__neurapseMusica=audio;
   try{var pos=parseFloat(sessionStorage.getItem('neurapse-som-pos')||'0');if(pos>0)audio.currentTime=pos}catch(e){}
   addEventListener('pagehide',function(){try{sessionStorage.setItem('neurapse-som-pos',String(audio.currentTime||0))}catch(e){}});
@@ -398,7 +398,7 @@ function forca(){var n=performance.now(),dt=(n-tE)/1000;tE=n;energia*=Math.pow(.
   var tocando=false,alvo=.32,anim=null;
   function desenhar(){botao.innerHTML=tocando?ON:OFF;botao.classList.toggle('tocando',tocando)}
   function rampa(para,ms,fim){clearInterval(anim);var de=audio.volume,t0=Date.now();anim=setInterval(function(){var k=Math.min(1,(Date.now()-t0)/ms);audio.volume=de+(para-de)*k*k*(3-2*k);if(k>=1){clearInterval(anim);fim&&fim()}},50)}
-  function tocar(){if(desligado||tocando)return;var p=audio.play();if(p&&p.then){p.then(function(){tocando=true;desenhar();rampa(alvo,5000);soltar()}).catch(function(){})}}
+  function tocar(){if(desligado||tocando)return;var p=audio.play();if(p&&p.then){p.then(function(){tocando=true;desenhar();soltar()}).catch(function(){})}}
   function parar(){tocando=false;desenhar();rampa(0,700,function(){audio.pause()})}
   var EV=['pointerdown','touchend','keydown','click'];
   function primeiro(ev){if(ev&&ev.target&&caixa.contains(ev.target))return;tocar()}
