@@ -438,7 +438,7 @@ function forca(){var n=performance.now(),dt=(n-tE)/1000;tE=n;energia*=Math.pow(.
 /* música do site (Solfeggio Root Chakra Grounding, Pixabay, aprovada pelo Pietro em 28/11/2026).
    Tenta tocar ao abrir; se o navegador bloquear, começa no primeiro toque, clique ou tecla. */
 (function(){
-  var desligado=false;try{desligado=localStorage.getItem('neurapse-som')==='off'}catch(e){}
+  var desligado=false;try{desligado=sessionStorage.getItem('neurapse-som')==='off'}catch(e){}
   var audio=new Audio('/sons/fundo.mp3');audio.loop=true;audio.preload='auto';audio.volume=.32;
   window.__neurapseMusica=audio;
   try{var pos=parseFloat(sessionStorage.getItem('neurapse-som-pos')||'0');if(pos>0)audio.currentTime=pos}catch(e){}
@@ -457,7 +457,7 @@ function forca(){var n=performance.now(),dt=(n-tE)/1000;tE=n;energia*=Math.pow(.
   function primeiro(ev){if(ev&&ev.target&&caixa.contains(ev.target))return;tocar()}
   function soltar(){EV.forEach(function(t){removeEventListener(t,primeiro,true)})}
   EV.forEach(function(t){addEventListener(t,primeiro,true)});
-  botao.addEventListener('click',function(ev){ev.stopPropagation();if(tocando){parar();desligado=true;try{localStorage.setItem('neurapse-som','off')}catch(e){}}else{desligado=false;try{localStorage.removeItem('neurapse-som')}catch(e){}tocar()}});
+  botao.addEventListener('click',function(ev){ev.stopPropagation();if(tocando){parar();desligado=true;try{sessionStorage.setItem('neurapse-som','off')}catch(e){}}else{desligado=false;try{sessionStorage.removeItem('neurapse-som')}catch(e){}tocar()}});
   document.addEventListener('visibilitychange',function(){if(document.hidden){if(tocando)audio.pause()}else if(tocando)audio.play().catch(function(){})});
   desenhar();tocar();
 })();
