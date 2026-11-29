@@ -229,6 +229,11 @@ section .intro{font-size:20px;max-width:780px}
 footer{background:rgba(44,34,96,.5)}
 .topo{background:rgba(44,34,96,.55)!important}
 #aurora,#ceu,#estrelas{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none}
+.som{position:fixed;right:18px;bottom:18px;z-index:50}
+.som button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(246,244,248,.28);background:rgba(22,17,51,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#F6F4F8;display:grid;place-items:center;cursor:pointer;transition:transform .2s,border-color .3s,box-shadow .3s}
+.som button:hover{transform:scale(1.06)}
+.som button.tocando{border-color:rgba(237,147,177,.75);box-shadow:0 0 16px rgba(237,147,177,.4)}
+.som svg{width:20px;height:20px}
 #ceu{z-index:0}
 #aurora{z-index:0;background:#161133}
 html{background:#161133}
@@ -430,6 +435,33 @@ function forca(){var n=performance.now(),dt=(n-tE)/1000;tE=n;energia*=Math.pow(.
       else{x.beginPath();x.arc(p.x,p.y,p.r*(1+formando*.3)*(leve?1+e*.22:1),0,6.283);x.fill()}}
     requestAnimationFrame(quadro)}
   quadro();
+})();
+
+/* música do site (Solfeggio Root Chakra Grounding, Pixabay, aprovada pelo Pietro em 28/11/2026).
+   Tenta tocar ao abrir; se o navegador bloquear, começa no primeiro toque, clique ou tecla. */
+(function(){
+  var desligado=false;try{desligado=localStorage.getItem('neurapse-som')==='off'}catch(e){}
+  var audio=new Audio('/sons/fundo.mp3');audio.loop=true;audio.preload='auto';audio.volume=0;
+  window.__neurapseMusica=audio;
+  try{var pos=parseFloat(sessionStorage.getItem('neurapse-som-pos')||'0');if(pos>0)audio.currentTime=pos}catch(e){}
+  addEventListener('pagehide',function(){try{sessionStorage.setItem('neurapse-som-pos',String(audio.currentTime||0))}catch(e){}});
+  var caixa=document.createElement('div');caixa.className='som';
+  caixa.innerHTML='<button type="button" aria-label="Ligar ou desligar a música"></button>';
+  document.body.appendChild(caixa);var botao=caixa.querySelector('button');
+  var ON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+  var OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+  var tocando=false,alvo=.32,anim=null;
+  function desenhar(){botao.innerHTML=tocando?ON:OFF;botao.classList.toggle('tocando',tocando)}
+  function rampa(para,ms,fim){clearInterval(anim);var de=audio.volume,t0=Date.now();anim=setInterval(function(){var k=Math.min(1,(Date.now()-t0)/ms);audio.volume=de+(para-de)*k*k*(3-2*k);if(k>=1){clearInterval(anim);fim&&fim()}},50)}
+  function tocar(){if(desligado||tocando)return;var p=audio.play();if(p&&p.then){p.then(function(){tocando=true;desenhar();rampa(alvo,5000);soltar()}).catch(function(){})}}
+  function parar(){tocando=false;desenhar();rampa(0,700,function(){audio.pause()})}
+  var EV=['pointerdown','touchend','keydown','click'];
+  function primeiro(ev){if(ev&&ev.target&&caixa.contains(ev.target))return;tocar()}
+  function soltar(){EV.forEach(function(t){removeEventListener(t,primeiro,true)})}
+  EV.forEach(function(t){addEventListener(t,primeiro,true)});
+  botao.addEventListener('click',function(ev){ev.stopPropagation();if(tocando){parar();desligado=true;try{localStorage.setItem('neurapse-som','off')}catch(e){}}else{desligado=false;try{localStorage.removeItem('neurapse-som')}catch(e){}tocar()}});
+  document.addEventListener('visibilitychange',function(){if(document.hidden){if(tocando)audio.pause()}else if(tocando)audio.play().catch(function(){})});
+  desenhar();tocar();
 })();
 
 })();
