@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Neurapse | Sua jornada até uma mente em paz</title>
+<meta name="description" content="Práticas guiadas todos os dias, criadas a partir das suas respostas, para a sua mente voltar a descansar.">
+<meta property="og:title" content="Sua jornada até uma mente em paz"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#CFC8EE"><link rel="icon" href="/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@300;500;600;700&display=swap" rel="stylesheet"><style>
+:root{--tinta:#1D1744;--indigo:#2A2160;--violeta:#6A62AE;--bruma:#BEA9D6;--pessego:#F5B8A0;--ouro:#F7C98B;--neblina:#F6F4F8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:#D9D3F0;color:var(--tinta);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+.ceu{position:fixed;inset:0;z-index:0;background:linear-gradient(180deg,#CFC8EE 0%,#DCD5F2 55%,#E9DDF0 100%);overflow:hidden}
+.paisagem{position:absolute;left:0;bottom:0;width:100%;height:var(--alt,40vh);transition:height .9s cubic-bezier(.2,.7,.2,1)}
+.paisagem .sol{transform:translateY(var(--sol,120px));transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.paisagem .jornada{opacity:0;transition:opacity .6s ease}
+.constelacao circle{animation:brilha 3.2s ease-in-out infinite}.constelacao circle:nth-child(2n){animation-delay:-1.6s}
+@keyframes brilha{0%,100%{opacity:.55}50%{opacity:1}}
+body.na-capa .paisagem{--alt:72vh;bottom:var(--rodape-alt,150px)}
+.paisagem{transition:height .9s cubic-bezier(.2,.7,.2,1),bottom .9s cubic-bezier(.2,.7,.2,1)}
+body.na-capa .paisagem .jornada{opacity:1}
+.app{position:relative;z-index:1;min-height:100vh;min-height:100dvh;max-width:520px;margin:0 auto;padding:0 20px 24px;display:flex;flex-direction:column}
+.topo{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;height:58px}
+.voltar{width:40px;height:40px;border:0;background:none;color:var(--tinta);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+.voltar[hidden]{visibility:hidden;display:flex}
+.marca{display:flex;align-items:center;justify-content:center;gap:8px;font-family:Manrope,sans-serif;font-weight:600;font-size:18px;letter-spacing:.3px;color:var(--tinta)}
+.marca svg{width:24px;height:24px}
+.marca svg path{fill:var(--indigo)}
+.barra{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:2px 0 6px}
+.barra span{height:4px;border-radius:4px;background:rgba(29,23,68,.14);overflow:hidden}
+.barra span i{display:block;height:100%;width:0;background:var(--tinta);transition:width .6s ease}
+#tela{flex:1;display:flex;flex-direction:column}
+.tela{flex:1;display:flex;flex-direction:column;justify-content:flex-start;padding:10px 0 calc(34vh + 10px);animation:entra .55s cubic-bezier(.2,.7,.2,1) both}
+.tela>:first-child{margin-top:auto}.tela>:last-child{margin-bottom:auto}.capa>:first-child{margin-top:0}
+.tela.sai{animation:sai .28s ease forwards}
+@keyframes entra{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes sai{to{opacity:0;transform:translateY(-10px)}}
+h1{font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(26px,7.2vw,34px);line-height:1.16;letter-spacing:-.5px;text-align:center;margin:0;color:var(--tinta);text-wrap:balance}
+.frase h1{font-weight:600;font-style:italic}
+.sub{margin:12px auto 0;max-width:430px;text-align:center;font-size:16.5px;line-height:1.5;color:rgba(29,23,68,.78)}
+.opcoes{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+.opcoes.lado{flex-direction:row}
+.opcoes.lado .op{flex:1;padding:14px 14px;white-space:nowrap}
+.op{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:14px 16px 14px 18px;border-radius:18px;border:2px solid transparent;
+  background:#FFFFFF;box-shadow:0 6px 18px rgba(42,33,96,.12);color:var(--tinta);font:600 16.5px/1.35 Inter,sans-serif;text-align:left;cursor:pointer;
+  transition:transform .15s ease,border-color .2s ease,box-shadow .2s ease;animation:entra .5s cubic-bezier(.2,.7,.2,1) both}
+.op:hover{box-shadow:0 10px 24px rgba(42,33,96,.18)}
+.op:active{transform:scale(.98)}
+.op .marca-op{flex:none;margin-left:auto;width:24px;height:24px;border-radius:50%;border:2px solid rgba(29,23,68,.25);display:flex;align-items:center;justify-content:center;transition:all .2s ease}
+.op.escolhida{border-color:var(--tinta)}
+.op.escolhida .marca-op{background:var(--tinta);border-color:var(--tinta)}
+.op.escolhida .marca-op:after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.dica{text-align:center;margin-top:16px;font-size:14.5px;color:rgba(29,23,68,.7)}
+.capa{justify-content:flex-start;padding:22px 0 0}
+.capa h1{font-size:clamp(31px,8.6vw,42px)}
+.rodape-capa{position:fixed;left:0;right:0;bottom:0;z-index:2;background:#161133;padding:16px 20px calc(14px + env(safe-area-inset-bottom))}
+.rodape-capa>div{max-width:520px;margin:0 auto}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:60px;border:0;border-radius:18px;cursor:pointer;
+  font:700 18px Manrope,sans-serif;color:var(--tinta);background:linear-gradient(180deg,#F9D7A8,#F5B8A0);box-shadow:0 8px 28px rgba(245,184,160,.35);transition:transform .15s ease}
+.btn:active{transform:scale(.98)}
+.legal{margin:12px 0 0;text-align:center;font-size:12.5px;line-height:1.5;color:rgba(246,244,248,.72)}
+.legal a{color:#F6F4F8}
+.tela .btn{margin-top:26px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.op{opacity:1}}
+
+.cartao{margin-top:24px;padding:18px;border-radius:18px;background:#FFFFFF;box-shadow:0 6px 18px rgba(42,33,96,.12);font:600 16px/1.5 Inter,sans-serif;color:var(--tinta);display:flex;gap:12px;align-items:flex-start}
+.cartao:before{content:"";flex:none;width:10px;height:10px;margin-top:7px;border-radius:50%;background:var(--pessego);box-shadow:0 0 0 5px rgba(245,184,160,.3)}
+.cartao.leve{font-weight:500}
+.telas-app{display:flex;justify-content:center;gap:10px;margin-top:22px}
+.telas-app img{width:31%;max-width:150px;border-radius:18px;box-shadow:0 12px 28px rgba(42,33,96,.28);border:3px solid #fff;animation:entra .6s cubic-bezier(.2,.7,.2,1) both}
+.telas-app img:nth-child(2){transform:translateY(-10px);animation-delay:.12s}.telas-app img:nth-child(3){animation-delay:.24s}
+.grade2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.grade2 .op{min-height:64px;font-size:15px;padding:12px 12px 12px 14px}
+.grade2 .op:last-child:nth-child(odd){grid-column:1/-1}
+.op.multi .marca-op{border-radius:7px}
+.imagens{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+.img-op{padding:6px 6px 12px;border-radius:18px;border:2px solid transparent;background:#fff;box-shadow:0 6px 18px rgba(42,33,96,.12);cursor:pointer;font:700 14px/1.25 Manrope,sans-serif;color:var(--tinta);animation:entra .5s cubic-bezier(.2,.7,.2,1) both}
+.imagens .img-op{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;min-height:0;padding:6px 6px 12px;text-align:center;font:700 14px/1.25 Manrope,sans-serif}
+.img-op svg{display:block;width:100%;aspect-ratio:3/4;border-radius:13px;margin-bottom:10px}
+.img-op.escolhida{border-color:var(--tinta)}
+.escala{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:30px}
+.escala .op{justify-content:center;padding:0;min-height:64px;font:700 22px Manrope,sans-serif}
+.escala-rotulos{display:flex;justify-content:space-between;margin-top:10px;font-size:14px;color:rgba(29,23,68,.75)}
+.etapas{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.etapa{display:flex;align-items:center;gap:12px;padding:16px;border-radius:16px;background:rgba(255,255,255,.55);font:600 15.5px Inter,sans-serif;color:rgba(29,23,68,.5);transition:all .4s ease}
+.etapa .pct{margin-left:auto;font-variant-numeric:tabular-nums}
+.etapa .ic{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid rgba(29,23,68,.25);display:flex;align-items:center;justify-content:center}
+.etapa.ativa{background:#fff;color:var(--tinta);box-shadow:0 6px 18px rgba(42,33,96,.12)}
+.etapa.ativa .ic{border-color:var(--tinta);border-right-color:transparent;animation:gira .8s linear infinite}
+.etapa.feita{background:rgba(255,255,255,.8);color:var(--tinta)}
+.etapa.feita .ic{background:var(--tinta);border-color:var(--tinta)}
+.etapa.feita .ic:after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.etapa .linha{display:none}
+.barras-etapa .etapa{flex-wrap:wrap}
+.barras-etapa .etapa .linha{display:block;flex-basis:100%;height:5px;border-radius:5px;background:rgba(29,23,68,.1);overflow:hidden}
+.barras-etapa .etapa .linha i{display:block;height:100%;width:0;background:var(--tinta)}
+@keyframes gira{to{transform:rotate(360deg)}}
+.medidor{position:relative;width:250px;max-width:80%;margin:18px auto 0}
+.medidor svg{display:block;width:100%}
+.medidor .valor{position:absolute;left:0;right:0;bottom:4px;text-align:center}
+.medidor .valor small{display:block;font:600 14px Inter,sans-serif;color:rgba(29,23,68,.7)}
+.medidor .valor b{font:800 50px/1 Manrope,sans-serif;color:var(--tinta)}
+.medidor-rotulos{display:flex;justify-content:space-between;width:280px;max-width:90%;margin:6px auto 0;font:700 11.5px Inter,sans-serif;color:rgba(29,23,68,.6)}
+.ficha{margin-top:18px;padding:16px 18px;border-radius:18px;background:#fff;box-shadow:0 6px 18px rgba(42,33,96,.12)}
+.ficha h2{font:800 16px Manrope,sans-serif;margin:0 0 6px;color:var(--tinta)}
+.ficha p{margin:0 0 6px;font-size:14.5px;line-height:1.5;color:rgba(29,23,68,.8)}
+.ficha .linha-f{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid rgba(29,23,68,.1);font-size:14.5px}
+.ficha .linha-f span{color:rgba(29,23,68,.7)}
+.ficha .linha-f b{font-family:Manrope,sans-serif;text-align:right}
+.ficha ul{margin:4px 0 0;padding-left:18px;font-size:14.5px;line-height:1.7;font-weight:600}
+.horas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.horas button{height:50px;border-radius:14px;border:2px solid transparent;background:#fff;box-shadow:0 4px 12px rgba(42,33,96,.1);font:700 16px Manrope,sans-serif;color:var(--tinta);cursor:pointer}
+.horas button.escolhida{background:var(--tinta);color:#fff}
+.horas-titulo{text-align:center;margin-top:16px;font-size:14.5px;color:rgba(29,23,68,.75)}
+.grafico{margin-top:22px;padding:18px;border-radius:18px;background:#fff;box-shadow:0 6px 18px rgba(42,33,96,.12)}
+.grafico h2{font:800 15px Manrope,sans-serif;margin:0 0 14px}
+.colunas{display:flex;align-items:flex-end;gap:12px;height:150px;border-bottom:1.5px solid rgba(29,23,68,.15)}
+.colunas div{flex:1;border-radius:12px 12px 0 0;height:0;transition:height 1s cubic-bezier(.2,.7,.2,1)}
+.dias{display:flex;gap:12px;margin-top:8px}.dias span{flex:1;text-align:center;font-size:14px;font-weight:600}
+.nota{margin:10px 0 0;font-size:12.5px;color:rgba(29,23,68,.6)}
+.form{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.form input[type=text],.form input[type=email]{height:58px;border-radius:16px;border:2px solid transparent;background:#fff;box-shadow:0 6px 18px rgba(42,33,96,.1);padding:0 18px;font:500 17px Inter,sans-serif;color:var(--tinta);outline:none}
+.form input:focus{border-color:var(--violeta)}
+.aceite{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:rgba(29,23,68,.8);cursor:pointer}
+.aceite input{width:20px;height:20px;margin:1px 0 0;accent-color:#1D1744;flex:none}
+.erro{min-height:20px;margin:0;font-size:14px;color:#B4325A;text-align:center}
+.btn[disabled]{opacity:.45;cursor:default}
+.seguro{display:flex;gap:8px;align-items:flex-start;margin-top:4px;font-size:13px;line-height:1.5;color:rgba(29,23,68,.65)}
+.lojas{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.loja{display:flex;align-items:center;justify-content:center;gap:10px;height:58px;border-radius:16px;background:#000;color:#fff;text-decoration:none;font:700 16.5px Manrope,sans-serif}
+.loja.clara{background:#fff;color:var(--tinta);box-shadow:0 6px 18px rgba(42,33,96,.12)}
+.resp-extra{margin-top:14px;padding:14px 16px;border-radius:16px;background:#FDF1E4;font-size:15px;line-height:1.5;color:var(--tinta);animation:entra .4s ease both}
+</style></head>
+<body class="na-capa">
+<div class="ceu" aria-hidden="true"><svg class="paisagem" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="qsol" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F9D7A8"/><stop offset="1" stop-color="#F5B8A0"/></linearGradient>
+<radialGradient id="qbrilho"><stop offset="0" stop-color="#F7C98B" stop-opacity=".55"/><stop offset="1" stop-color="#F7C98B" stop-opacity="0"/></radialGradient>
+<linearGradient id="qagua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A69DD6"/><stop offset="1" stop-color="#6A62AE"/></linearGradient>
+</defs>
+<g class="sol"><circle cx="610" cy="640" r="230" fill="url(#qbrilho)"/><circle cx="610" cy="640" r="105" fill="url(#qsol)"/></g>
+<path fill="#B4ABDC" d="M0 540C130 500 290 540 430 660H0Z"/>
+<path fill="#B4ABDC" d="M760 660C830 590 920 560 1000 565V660Z"/>
+<path fill="#9187C6" d="M0 610C120 590 230 620 330 660H0Z"/>
+<rect y="658" width="1000" height="342" fill="url(#qagua)"/>
+<g class="reflexo" fill="#F9D7A8"><rect x="520" y="676" width="180" height="7" rx="3.5" opacity=".7"/><rect x="545" y="700" width="130" height="6" rx="3" opacity=".55"/><rect x="565" y="722" width="90" height="5" rx="2.5" opacity=".42"/><rect x="580" y="744" width="60" height="4" rx="2" opacity=".3"/></g>
+<path fill="#3A306F" d="M0 800C150 750 330 742 450 790C520 820 550 900 560 1000H0Z"/>
+<path fill="#3A306F" d="M760 1000C790 930 880 900 1000 905V1000Z"/>
+<g class="jornada">
+<g class="constelacao"><polyline fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round" points="345,688 385,622 445,572 515,540 580,526 640,530"/>
+<g fill="#FFFFFF"><circle cx="385" cy="622" r="5"/><circle cx="445" cy="572" r="7"/><circle cx="515" cy="540" r="5"/><circle cx="580" cy="526" r="8"/><circle cx="640" cy="530" r="5"/></g></g>
+<g fill="#161133"><circle cx="330" cy="708" r="19"/><path d="M330 731C307 731 301 752 299 764C275 768 265 778 277 784H383C395 778 385 768 361 764C359 752 353 731 330 731Z"/></g>
+</g>
+</svg></div>
+<div class="app">
+<div class="topo"><button class="voltar" id="voltar" aria-label="Voltar" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+<div class="marca"><svg viewBox="0 0 1500 1500" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#BEA9D6"/><stop offset="1" stop-color="#F6F4F8"/></linearGradient></defs><path fill="url(#g)" d="M1412.03,982.86c-20.33,54.61-85.06,228.44-262.74,303.85-165.6,70.28-389.41,37.15-514.48-111.91-132.59-158.02-94.04-393.38-68.5-398.59,17.6-3.59,22.65,102.96,109.81,180.92,93.78,83.89,262.59,115.48,364.9,52.67,179.58-110.24,155.69-522.74-29.17-726.16-114.89-126.43-270.11-148.2-263.02-172.21,8.54-28.91,245.38-36.75,429.04,90.07,232.99,160.88,335.97,507.82,234.16,781.34ZM322.27,1302.59c182.84,124.35,418.33,114.01,426.55,85.15,6.8-23.87-146.56-43.89-260.53-167.29-185.84-201.21-209.51-615.46-29.17-726.16,102.32-62.81,271.12-31.21,364.9,52.68,87.15,77.96,92.21,184.51,109.81,180.92,25.54-5.21,64.09-240.56-68.5-398.58-125.07-149.06-348.88-182.19-514.48-111.91-177.68,75.41-242.41,249.25-262.74,303.85-101.74,273.31.02,622.11,234.16,781.34Z"/></svg><span>neurapse</span></div><span></span></div>
+<div class="barra" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+<div id="tela" aria-live="polite"></div>
+</div>
+<div class="rodape-capa" id="rodape"><div><button class="btn" id="comecar">Continuar <span aria-hidden="true">→</span></button>
+<p class="legal">Ao continuar, você concorda com os <a href="/termos.html">Termos de uso</a> e a <a href="/privacidade.html">Política de privacidade</a>.</p></div></div>
+<script>
+(function(){
+var TELAS=[{"id": "capa", "tipo": "capa", "titulo": "Sua jornada até uma mente em paz", "texto": "Práticas guiadas todos os dias, criadas a partir das suas respostas, para a sua mente voltar a descansar.", "botao": "Continuar"}, {"id": "descanso", "tipo": "unica", "lado": true, "titulo": "Sua mente tem descansado de verdade?", "opcoes": [["sim", "Tem, sim"], ["nao", "Quase nunca"]]}, {"id": "manha", "tipo": "unica", "titulo": "Como costuma ser o começo do seu dia?", "texto": "Escolha o que mais combina com você", "opcoes": [["acelerada", "A cabeça já acorda acelerada"], ["celular", "Com o celular na mão antes de levantar"], ["energia", "Sem energia para sair da cama"], ["tempo", "Correndo atrás do tempo"], ["lista", "Com uma lista enorme e sem saber por onde começar"], ["bem", "Com calma, de verdade"]]}, {"id": "tema", "tipo": "unica", "titulo": "Onde você mais quer sentir diferença?", "texto": "Escolha uma para começar", "opcoes": [["ansiedade", "Pensamentos que não param, nem na hora de dormir"], ["depressao", "Um desânimo que tira a vontade de tudo"], ["digital", "O celular ocupando horas do meu dia"], ["emocional", "Buscar alívio em comida, compras ou séries quando a emoção aperta"], ["procrastinacao", "Tudo fica para depois"]]}, {"id": "frase1", "tipo": "frase", "n": 0}, {"id": "frase2", "tipo": "frase", "n": 1}, {"id": "frase3", "tipo": "frase", "n": 2}, {"id": "alivio", "tipo": "aviso", "titulo": "Muita gente vive assim todos os dias", "texto": "A maioria dos apps entrega um áudio e deixa o resto com você: lembrar de praticar, escolher o que ouvir e continuar nos dias difíceis.", "cartao": "No Neurapse, a prática do dia chega pronta, escolhida a partir de como você está."}, {"id": "fingir", "tipo": "unica", "titulo": "Você diz que está bem mesmo quando não está?", "opcoes": [["sempre", "Faço isso quase sempre"], ["as_vezes", "Em alguns dias"], ["mostro", "Eu mostro o que sinto"]]}, {"id": "custo", "tipo": "unica", "titulo": "O que isso já tirou de você?", "opcoes": [["sono", "Noites de sono"], ["paciencia", "Paciência com quem eu amo"], ["foco", "Foco no trabalho ou nos estudos"], ["tempo", "Tempo para mim"], ["nao_dizer", "Prefiro não dizer"]]}, {"id": "duracao", "tipo": "unica", "titulo": "Há quanto tempo você convive com isso?", "opcoes": [["semanas", "Algumas semanas"], ["meses", "Alguns meses"], ["anos", "Um ou dois anos"], ["muito", "Mais tempo do que eu gostaria de admitir"]]}, {"id": "meditou", "tipo": "unica", "titulo": "Você já tentou meditar ou fazer exercícios de respiração?", "opcoes": [["ajudou", "Sim, e me ajudou"], ["sem_diferenca", "Já tentei, mas não senti diferença"], ["conheco", "Conheço, mas nunca pratiquei de verdade"], ["primeira", "Seria a minha primeira vez"]]}, {"id": "caminho", "tipo": "aviso", "titulo": "Faltava um caminho feito para você", "texto": "Um áudio solto ajuda por um dia. O que muda a sua mente é praticar um pouco todos os dias, no seu ritmo, com práticas que acompanham como você está.", "cartao": "Respiração e meditação guiadas, escolhidas a partir das suas respostas e ajustadas conforme você pratica."}, {"id": "tentou", "tipo": "multipla", "titulo": "O que você já fez para se sentir melhor?", "texto": "Escolha pelo menos 1 opção", "opcoes": [["terapia", "Terapia"], ["apps", "Apps de meditação"], ["videos", "Vídeos de respiração"], ["exercicio", "Exercício físico"], ["diario", "Escrever um diário"], ["primeira", "Essa é a minha primeira tentativa"]]}, {"id": "parou", "tipo": "unica", "titulo": "Quando você começa uma prática, o que costuma fazer você parar?", "opcoes": [["rotina", "A rotina aperta e ela fica de lado"], ["generica", "Parece genérica, como se não fosse para mim"], ["resultado", "Não sinto resultado rápido"], ["firme", "Ainda estou firme"], ["primeira", "Essa seria a minha primeira prática"]]}, {"id": "app", "tipo": "aviso", "imagens": ["inicio.jpg", "caminho.jpg", "conversa.jpg"], "titulo": "Sua prática chega pronta todos os dias", "cartao": "Você abre o app e o Neurapse já sabe por onde começar. Nos dias difíceis, a Serena conversa com você."}, {"id": "imagem", "tipo": "imagem", "titulo": "Qual dessas imagens chama você?", "texto": "Confie no primeiro impulso", "opcoes": [["ceu", "O céu estrelado"], ["sol", "O nascer do sol"], ["lago", "O lago calmo"]]}, {"id": "leitura", "tipo": "leitura"}, {"id": "companhia", "tipo": "unica", "titulo": "Que tipo de companhia você quer no seu dia a dia?", "opcoes": [["escuta", "Alguém que me escuta"], ["guia", "Alguém que me mostra o caminho"], ["lembra", "Alguém que me lembra de cuidar de mim"], ["ritmo", "Prefiro seguir no meu ritmo"]], "respostas": {"escuta": "A Serena, a IA do Neurapse, está no app para conversar com você a qualquer hora.", "guia": "Seu caminho mostra a prática de cada dia, na ordem certa para o seu momento.", "lembra": "Você escolhe o horário e o Neurapse avisa quando for a hora da sua pausa.", "ritmo": "Você decide quando e quanto praticar. O caminho se ajusta ao seu ritmo."}}, {"id": "resistencia", "tipo": "escala", "titulo": "Quanto a sua mente resiste a desacelerar?", "texto": "De 1 a 5", "min": "Quase nada", "max": "Muito"}, {"id": "analise", "tipo": "carregando", "titulo": "Analisando suas respostas", "etapas": ["Revisando o que você respondeu", "Entendendo o que mais tira a sua calma", "Encontrando o seu ponto de partida", "Preparando o seu resultado"]}, {"id": "resultado", "tipo": "resultado"}, {"id": "metas", "tipo": "multipla", "titulo": "O que você quer sentir nas próximas semanas?", "texto": "Escolha pelo menos 1 opção. Suas práticas vão ajudar você a chegar lá.", "opcoes": [["dormir", "Dormir melhor"], ["foco", "Mais foco"], ["celular", "Menos tempo no celular"], ["calma", "Mais calma no dia a dia"], ["energia", "Mais energia"], ["comecar", "Começar as coisas sem adiar"], ["gostar", "Gostar mais de mim"]]}, {"id": "horario", "tipo": "horario", "titulo": "Qual horário combina mais com a sua prática?", "opcoes": [["manha", "De manhã", ["06:30", "07:00", "07:30", "08:00", "08:30", "09:00"]], ["tarde", "À tarde", ["12:00", "12:30", "13:00", "15:00", "17:00", "18:00"]], ["noite", "À noite", ["20:00", "20:30", "21:00", "21:30", "22:00", "22:30"]]]}, {"id": "projecao", "tipo": "projecao", "titulo": "Seus primeiros 7 dias com o Neurapse", "texto": "O seu caminho foi montado a partir do seu momento", "botao": "Quero começar"}, {"id": "pronto", "tipo": "escala", "titulo": "Você sente que chegou a hora de começar?", "texto": "De 1 a 5", "min": "Ainda não", "max": "Com certeza"}, {"id": "montando", "tipo": "carregando", "barras": true, "titulo": "Montando o seu caminho", "etapas": ["Suas respostas", "Seu momento", "Suas práticas", "Seu relatório"]}, {"id": "cadastro", "tipo": "cadastro", "titulo": "Para onde enviamos o seu relatório?", "texto": "Você recebe o seu resultado completo e o caminho de práticas no seu e-mail.", "botao": "Receber meu relatório"}, {"id": "final", "tipo": "final"}],FRASES={"ansiedade": ["Eu deito com o corpo cansado e a cabeça continua trabalhando.", "Penso no que pode dar errado antes mesmo de começar.", "Meu corpo fica em alerta sem eu saber por quê."], "depressao": ["Faço o que preciso, mas no automático.", "Coisas que eu gostava perderam a graça.", "Acordo já pensando em quando o dia vai acabar."], "digital": ["Pego o celular sem perceber e, quando vejo, já passou uma hora.", "Bate uma inquietação quando fico longe do celular.", "Termino o dia cansado de tanta tela e sem tempo para o que eu queria."], "emocional": ["Quando a emoção aperta, eu procuro alguma coisa para aliviar.", "Depois do alívio vem um vazio ainda maior.", "Prometo para mim que amanhã vai ser diferente."], "procrastinacao": ["Eu sei o que preciso fazer e mesmo assim não começo.", "Deixo para a última hora e depois fico mal comigo.", "Começo várias coisas e termino poucas."]},RESP_FRASE=[["sim", "Isso sou eu"], ["as_vezes", "Às vezes"], ["pouco", "Quase nunca"]],TEMAS={"ansiedade": {"nome": "Pensamentos acelerados", "praticas": ["Suspiro de alívio", "Pensamento acelerado: o que fazer", "Seu lugar de calma"]}, "depressao": {"nome": "Desânimo", "praticas": ["Respiração de energia", "Um passo pequeno já conta", "Começando o dia com mais calma"]}, "digital": {"nome": "Celular demais", "praticas": ["A vontade de pegar o celular", "Atenção de volta pra você", "Uma noite sem tela"]}, "emocional": {"nome": "Alívio na hora errada", "praticas": ["Respire antes de ceder", "Deixar a vontade passar", "O que eu estou sentindo"]}, "procrastinacao": {"nome": "Tudo para depois", "praticas": ["Primeiro passo", "O método dos 2 minutos", "Foco acompanhado"]}},LEITURAS={"ceu": ["Você procura silêncio", "Quem escolhe o céu estrelado costuma precisar de um tempo só seu, longe do barulho do dia.", "Suas práticas vão começar abrindo esse espaço de quietude."], "sol": ["Você quer recomeçar", "O nascer do sol chama quem sente que está pronto para um novo começo.", "Suas práticas vão ajudar você a dar o primeiro passo de cada dia."], "lago": ["Você busca calma por dentro", "O lago calmo atrai quem vive com a mente agitada e quer sentir o corpo desacelerar.", "Suas práticas vão começar pela respiração, acalmando o corpo primeiro."]},MANHA={"acelerada": "Cabeça acelerada", "celular": "Celular logo cedo", "energia": "Pouca energia", "tempo": "Pressa o dia todo", "lista": "Muita coisa ao mesmo tempo", "bem": "Manhãs tranquilas"},CFG={"supabase": "https://egxheohyfutdzkiqadkv.supabase.co", "chave": "sb_publishable_sPo9z1Il6dQ-CZd60kRMzw_GOl3tI8-", "ios": "", "android": "", "instagram": "https://www.instagram.com/neurapse.app/"};
+var ESTADO={i:0,r:{}};
+try{var s=JSON.parse(sessionStorage.getItem('nq')||'null');if(s&&s.r)ESTADO=s}catch(e){}
+// origem: ?o=neurapse na bio do Instagram, mais os utm dos anúncios
+(function(){try{var q=new URLSearchParams(location.search),o={};['o','utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){if(q.get(k))o[k]=q.get(k).slice(0,80)});if(Object.keys(o).length)ESTADO.origem=o}catch(e){}})();
+var app=document.getElementById('tela'),voltar=document.getElementById('voltar'),barras=document.querySelectorAll('.barra i'),ceu=document.querySelector('.ceu'),rodape=document.getElementById('rodape');
+var ULTIMA=TELAS.length-2,timer=null;
+function salvar(){try{sessionStorage.setItem('nq',JSON.stringify(ESTADO))}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function tema(){return ESTADO.r.tema||'ansiedade'}
+// nível de ruído mental (0 a 100) a partir das respostas
+function ruido(){var r=ESTADO.r,n=24;
+  if(r.descanso==='nao')n+=12; if(r.manha&&r.manha!=='bem')n+=8;
+  ['frase1','frase2','frase3'].forEach(function(k){if(r[k]==='sim')n+=9;else if(r[k]==='as_vezes')n+=5});
+  if(r.fingir==='sempre')n+=7;else if(r.fingir==='as_vezes')n+=4;
+  if(r.duracao==='anos'||r.duracao==='muito')n+=6;else if(r.duracao==='meses')n+=3;
+  n+=(r.resistencia||3)*2;return Math.max(18,Math.min(94,n))}
+function nivel(n){return n>=70?['Ruído mental alto','Nesse nível, a mente quase não encontra pausa. Isso aparece no sono, na paciência e na energia do dia.','Madrugada']:
+  n>=45?['Ruído mental moderado','A sua mente encontra pausas, mas elas são curtas. O cansaço vai se acumulando ao longo da semana.','Aurora']:
+  ['Ruído mental leve','A sua mente tem espaço para descansar. Praticar todos os dias ajuda a manter essa calma.','Nascer do sol']}
+function progresso(){var t=TELAS[ESTADO.i],p=Math.min(1,ESTADO.i/ULTIMA);
+  barras.forEach(function(b,k){var ini=k/5,fim=(k+1)/5;b.style.width=Math.max(0,Math.min(1,(p-ini)/(fim-ini)))*100+'%'});
+  var capa=t.tipo==='capa';document.body.classList.toggle('na-capa',capa);
+  ceu.style.setProperty('--sol',capa?'0px':(70-p*150)+'px');
+  rodape.hidden=!capa;if(capa)ceu.style.setProperty('--rodape-alt',(rodape.offsetHeight-2)+'px');
+  voltar.hidden=ESTADO.i===0||t.tipo==='carregando'||t.tipo==='final'}
+function lista(op,id,cls,multi){var sel=ESTADO.r[id];return op.map(function(o,k){var on=multi?(sel||[]).indexOf(o[0])>=0:sel===o[0];
+  return '<button class="op'+(multi?' multi':'')+(on?' escolhida':'')+'" data-v="'+o[0]+'" style="animation-delay:'+(120+k*55)+'ms"><span>'+esc(o[1])+'</span><span class="marca-op"></span></button>'}).join('')}
+function cab(t){return '<h1>'+esc(t.titulo)+'</h1>'+(t.texto?'<p class="sub">'+esc(t.texto)+'</p>':'')}
+var CENAS={ceu:'<svg viewBox="0 0 90 120"><rect width="90" height="120" fill="#1D1744"/><g fill="#fff"><circle cx="14" cy="18" r="1.4"/><circle cx="40" cy="12" r="1"/><circle cx="66" cy="22" r="1.6"/><circle cx="28" cy="40" r="1"/><circle cx="56" cy="46" r="1.2"/><circle cx="78" cy="58" r="1"/><circle cx="18" cy="66" r="1.2"/><circle cx="48" cy="30" r="2"/></g><path d="M0 96C20 86 44 88 90 98V120H0Z" fill="#2A2160"/></svg>',
+  sol:'<svg viewBox="0 0 90 120"><defs><linearGradient id="cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B095DA"/><stop offset="1" stop-color="#F5B8A0"/></linearGradient></defs><rect width="90" height="120" fill="url(#cs)"/><circle cx="45" cy="82" r="20" fill="#F9D7A8"/><path d="M0 86C24 76 60 78 90 88V120H0Z" fill="#6A62AE"/></svg>',
+  lago:'<svg viewBox="0 0 90 120"><rect width="90" height="120" fill="#CFC8EE"/><path d="M0 60C20 54 36 58 50 66H0Z" fill="#9187C6"/><path d="M58 66C66 58 80 56 90 57V66Z" fill="#9187C6"/><rect y="66" width="90" height="54" fill="#8C83C8"/><g fill="#fff" opacity=".7"><rect x="20" y="78" width="50" height="2.5" rx="1"/><rect x="30" y="88" width="30" height="2" rx="1"/><rect x="36" y="97" width="18" height="2" rx="1"/></g></svg>'};
+function desenhar(){clearTimeout(timer);var t=TELAS[ESTADO.i],r=ESTADO.r,h='';
+  if(t.tipo==='capa'){h='<div class="tela capa">'+cab(t)+'</div>'}
+  else if(t.tipo==='unica'){h='<div class="tela">'+cab(t)+'<div class="opcoes'+(t.lado?' lado':'')+'">'+lista(t.opcoes,t.id)+'</div><p class="dica">Toque para responder</p></div>'}
+  else if(t.tipo==='frase'){h='<div class="tela frase"><h1>“'+esc(FRASES[tema()][t.n])+'”</h1><p class="sub">Isso parece com você?</p><div class="opcoes">'+lista(RESP_FRASE,t.id)+'</div><p class="dica">Toque para responder</p></div>'}
+  else if(t.tipo==='aviso'){h='<div class="tela">'+cab(t)+(t.imagens?'<div class="telas-app">'+t.imagens.map(function(i){return '<img src="/img/'+i+'" alt="">'}).join('')+'</div>':'')+(t.cartao?'<div class="cartao">'+esc(t.cartao)+'</div>':'')+'<button class="btn" data-ir>'+esc(t.botao||'Continuar')+' <span aria-hidden="true">→</span></button></div>'}
+  else if(t.tipo==='multipla'){var ok=(r[t.id]||[]).length>0;h='<div class="tela">'+cab(t)+'<div class="grade2">'+lista(t.opcoes,t.id,'',true)+'</div><button class="btn" data-ir'+(ok?'':' disabled')+'>Próximo passo <span aria-hidden="true">→</span></button></div>'}
+  else if(t.tipo==='imagem'){h='<div class="tela">'+cab(t)+'<div class="imagens">'+t.opcoes.map(function(o,k){return '<button class="img-op op'+(r[t.id]===o[0]?' escolhida':'')+'" data-v="'+o[0]+'" style="animation-delay:'+(120+k*80)+'ms">'+CENAS[o[0]]+esc(o[1])+'</button>'}).join('')+'</div><p class="dica">Toque para responder</p></div>'}
+  else if(t.tipo==='leitura'){var l=LEITURAS[r.imagem||'lago'];h='<div class="tela"><h1>'+esc(l[0])+'</h1><p class="sub">'+esc(l[1])+'</p><div class="cartao">'+esc(l[2])+'</div><button class="btn" data-ir>Continuar <span aria-hidden="true">→</span></button></div>'}
+  else if(t.tipo==='escala'){h='<div class="tela">'+cab(t)+'<div class="escala">'+[1,2,3,4,5].map(function(n,k){return '<button class="op'+(r[t.id]===n?' escolhida':'')+'" data-n="'+n+'" style="animation-delay:'+(120+k*50)+'ms">'+n+'</button>'}).join('')+'</div><div class="escala-rotulos"><span>'+esc(t.min)+'</span><span>'+esc(t.max)+'</span></div><p class="dica">Toque para responder</p></div>'}
+  else if(t.tipo==='carregando'){h='<div class="tela"><h1>'+esc(t.titulo)+'</h1><div class="etapas'+(t.barras?' barras-etapa':'')+'">'+t.etapas.map(function(e){return '<div class="etapa"><span class="ic"></span>'+esc(e)+'<span class="pct"></span><span class="linha"><i></i></span></div>'}).join('')+'</div></div>'}
+  else if(t.tipo==='resultado'){var n=ruido(),nv=nivel(n),tm=TEMAS[tema()],ang=Math.PI*(1-n/100),x=125+100*Math.cos(ang),y=125-100*Math.sin(ang);
+    h='<div class="tela"><h1>Resumo do seu momento</h1><div class="medidor"><svg viewBox="0 0 250 140"><defs><linearGradient id="gm" x1="0" x2="1"><stop offset="0" stop-color="#9FD3C7"/><stop offset=".5" stop-color="#F7C98B"/><stop offset="1" stop-color="#ED7F9A"/></linearGradient></defs><path d="M25 125A100 100 0 0 1 225 125" fill="none" stroke="url(#gm)" stroke-width="16" stroke-linecap="round"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="12" fill="#fff" stroke="#1D1744" stroke-width="5"/></svg><div class="valor"><small>Nível de ruído mental</small><b>'+n+'</b></div></div><div class="medidor-rotulos"><span>Mente em paz</span><span>Mente sem pausa</span></div>'+
+      '<div class="ficha"><h2>'+esc(nv[0])+'</h2><p>'+esc(nv[1])+'</p><div class="linha-f"><span>Ponto de partida</span><b>'+esc(tm.nome)+'</b></div><div class="linha-f"><span>Como o dia começa</span><b>'+esc(MANHA[r.manha]||'')+'</b></div><div class="linha-f"><span>Momento da sua luz</span><b>'+esc(nv[2])+'</b></div><div class="linha-f" style="display:block"><span>Primeiras práticas do seu caminho</span><ul>'+tm.praticas.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul></div></div><button class="btn" data-ir>Continuar <span aria-hidden="true">→</span></button></div>'}
+  else if(t.tipo==='horario'){var hs=null;t.opcoes.forEach(function(o){if(o[0]===r.periodo)hs=o[2]});
+    h='<div class="tela">'+cab(t)+'<div class="opcoes">'+t.opcoes.map(function(o,k){return '<button class="op'+(r.periodo===o[0]?' escolhida':'')+'" data-periodo="'+o[0]+'" style="animation-delay:'+(120+k*55)+'ms"><span>'+esc(o[1])+'</span><span class="marca-op"></span></button>'}).join('')+'</div>'+
+      (hs?'<p class="horas-titulo">Escolha o horário. Seu lembrete chega nessa hora.</p><div class="horas">'+hs.map(function(x){return '<button class="'+(r.horario===x?'escolhida':'')+'" data-hora="'+x+'">'+x+'</button>'}).join('')+'</div><button class="btn" data-ir'+(r.horario?'':' disabled')+'>Continuar <span aria-hidden="true">→</span></button>':'<p class="dica">Toque para responder</p>')+'</div>'}
+  else if(t.tipo==='projecao'){var n2=ruido();h='<div class="tela">'+cab(t)+'<div class="grafico"><h2>Seu nível de ruído mental</h2><div class="colunas"><div style="background:#B4ABDC" data-h="'+n2+'"></div><div style="background:#F5B8A0" data-h="'+Math.round(n2*.8)+'"></div><div style="background:#9FC3E0" data-h="'+Math.round(n2*.62)+'"></div><div style="background:#2A2160" data-h="'+Math.round(n2*.45)+'"></div></div><div class="dias"><span>Dia 1</span><span>Dia 3</span><span>Dia 5</span><span>Dia 7</span></div><p class="nota">Ilustração. Cada pessoa tem o seu ritmo.</p></div><button class="btn" data-ir>'+esc(t.botao)+' <span aria-hidden="true">→</span></button></div>'}
+  else if(t.tipo==='cadastro'){h='<div class="tela">'+cab(t)+'<form class="form" novalidate><input type="text" name="nome" placeholder="Seu nome" autocomplete="given-name" maxlength="60" value="'+esc(r.nome||'')+'"><input type="email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" maxlength="120" value="'+esc(r.email||'')+'"><label class="aceite"><input type="checkbox" name="aceite"><span>Aceito receber o relatório e conteúdos do Neurapse por e-mail, conforme a <a href="/privacidade.html" target="_blank">Política de privacidade</a>.</span></label><p class="erro" role="alert"></p><button class="btn" type="submit">'+esc(t.botao)+' <span aria-hidden="true">→</span></button><p class="seguro"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Suas respostas ficam só com o Neurapse e servem para montar o seu relatório.</p></form></div>'}
+  else if(t.tipo==='final'){var nome=(r.nome||'').split(' ')[0];h='<div class="tela"><h1>'+(nome?esc(nome)+', seu':'Seu')+' relatório está no seu e-mail</h1><p class="sub">Enviamos para '+esc(r.email||'')+'. Se não aparecer na caixa de entrada, confira a aba Promoções ou o spam.</p>'+
+    (CFG.ios||CFG.android?'<div class="cartao">Seu caminho já está pronto dentro do app. Baixe e comece hoje.</div><div class="lojas">'+(CFG.ios?'<a class="loja" href="'+CFG.ios+'">Baixar na App Store</a>':'')+(CFG.android?'<a class="loja clara" href="'+CFG.android+'">Baixar no Google Play</a>':'')+'</div>':
+    '<div class="cartao">No Instagram do Neurapse você encontra práticas curtas para todos os dias.</div><div class="lojas"><a class="loja" href="'+CFG.instagram+'" target="_blank" rel="noopener">Seguir @neurapse.app</a></div>')+'</div>'}
+  app.innerHTML=h;progresso();window.scrollTo(0,0);depois(t)}
+function depois(t){
+  if(t.tipo==='carregando'){var et=app.querySelectorAll('.etapa'),k=0,pct=0;
+    (function passo(){if(k>=et.length){timer=setTimeout(function(){ir(1)},500);return}
+      var e=et[k];e.classList.add('ativa');pct=Math.min(100,pct+(t.barras?7:12));e.querySelector('.pct').textContent=t.barras?pct+'%':'';var l=e.querySelector('.linha i');if(l)l.style.width=pct+'%';
+      if(pct>=100){e.classList.remove('ativa');e.classList.add('feita');k++;pct=0}
+      timer=setTimeout(passo,t.barras?110:150)})()}
+  if(t.tipo==='projecao')setTimeout(function(){app.querySelectorAll('.colunas div').forEach(function(d){d.style.height=d.dataset.h+'%'})},150);
+  if(t.tipo==='cadastro'){var f=app.querySelector('form');f.addEventListener('submit',enviar)}}
+function ir(d){var el=app.firstChild;if(el)el.classList.add('sai');setTimeout(function(){var j=ESTADO.i+d;
+  if(d<0)while(j>0&&TELAS[j].tipo==='carregando')j--;
+  ESTADO.i=Math.max(0,Math.min(TELAS.length-1,j));salvar();desenhar()},260)}
+function enviar(e){e.preventDefault();var f=e.target,erro=f.querySelector('.erro'),b=f.querySelector('button[type=submit]'),nome=f.nome.value.trim(),email=f.email.value.trim().toLowerCase();
+  if(nome.length<2){erro.textContent='Escreva o seu nome.';return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){erro.textContent='Confira o seu e-mail.';return}
+  if(!f.aceite.checked){erro.textContent='Para receber o relatório, marque o aceite.';return}
+  erro.textContent='';b.disabled=true;ESTADO.r.nome=nome;ESTADO.r.email=email;salvar();
+  var resp={};Object.keys(ESTADO.r).forEach(function(k){if(k!=='nome'&&k!=='email')resp[k]=ESTADO.r[k]});
+  var corpo={nome:nome,email:email,tema:tema(),ruido:ruido(),respostas:resp,origem:ESTADO.origem||null,aceite:true};
+  fetch(CFG.supabase+'/functions/v1/relatorio-quiz',{method:'POST',headers:{'apikey':CFG.chave,'Content-Type':'application/json'},body:JSON.stringify(corpo)})
+    .then(function(x){if(!x.ok)throw new Error(x.status);
+      try{if(window.fbq)fbq('track','Lead')}catch(_){}
+      ir(1)})
+    .catch(function(){b.disabled=false;erro.textContent='Não conseguimos enviar agora. Tente de novo em instantes.'})}
+app.addEventListener('click',function(e){var t=TELAS[ESTADO.i],r=ESTADO.r,b;
+  if(b=e.target.closest('[data-periodo]')){r.periodo=b.dataset.periodo;delete r.horario;salvar();return desenhar()}
+  if(b=e.target.closest('[data-hora]')){r.horario=b.dataset.hora;salvar();return desenhar()}
+  if(b=e.target.closest('[data-n]')){r[t.id]=+b.dataset.n;salvar();app.querySelectorAll('[data-n]').forEach(function(x){x.classList.toggle('escolhida',x===b)});setTimeout(function(){ir(1)},380);return}
+  if(b=e.target.closest('.op[data-v]')){
+    if(t.tipo==='multipla'){var l=r[t.id]||[],v=b.dataset.v,ix=l.indexOf(v);
+      if(v==='primeira')l=ix>=0?[]:['primeira'];else{l=l.filter(function(x){return x!=='primeira'});ix=l.indexOf(v);if(ix>=0)l.splice(ix,1);else l.push(v)}
+      r[t.id]=l;salvar();app.querySelectorAll('.op').forEach(function(x){x.classList.toggle('escolhida',l.indexOf(x.dataset.v)>=0)});app.querySelector('[data-ir]').disabled=!l.length;return}
+    r[t.id]=b.dataset.v;salvar();app.querySelectorAll('.op').forEach(function(x){x.classList.toggle('escolhida',x===b)});
+    if(t.respostas){var old=app.querySelector('.resp-extra');if(old)old.remove();app.querySelector('.dica').insertAdjacentHTML('beforebegin','<div class="resp-extra">'+esc(t.respostas[b.dataset.v])+'</div>');app.querySelector('.dica').outerHTML='<button class="btn" data-ir>Continuar <span aria-hidden="true">→</span></button>';return}
+    setTimeout(function(){ir(1)},380);return}
+  if(b=e.target.closest('[data-ir]')){if(!b.disabled)ir(1)}
+});
+document.getElementById('comecar').addEventListener('click',function(){ir(1)});
+voltar.addEventListener('click',function(){ir(-1)});
+if(TELAS[ESTADO.i].tipo==='carregando')ESTADO.i++;
+desenhar();
+})();
+</script>
+</body></html>
